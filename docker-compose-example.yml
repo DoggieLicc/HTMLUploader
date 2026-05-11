@@ -1,0 +1,19 @@
+services:
+  nginx:
+    container_name: nginx-server
+    restart: unless-stopped
+    image: nginx:latest
+    volumes:
+      - ./uploads:/usr/share/nginx/html
+    ports:
+      - 8081:80
+
+  html-uploader:
+    container_name: html-uploader
+    restart: unless-stopped
+    build: .
+    volumes:
+      - ./uploads:/uploads
+    environment:
+      - DISCORD_TOKEN=token
+      - SERVER_ADDRESS=http://localhost:8081
